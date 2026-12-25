@@ -2,15 +2,27 @@
 
 # Aurora
 
-Point it at your docs. Get an AI salesperson.
+Aurora turns your product documentation into an AI salesperson for go-to-market teams: answers grounded in your docs, SEO scoring, and publishing only after a person approves it.
 
-This repository hosts the public download page and binary releases for Aurora. Container images are on GitHub Container Registry.
+This repository hosts the public [download page](https://zyvorai.github.io/zyvor-aurora-site/). The container images and Helm chart are on GitHub Container Registry. The source code is not here.
 
+## Quickstart
+
+To try it on a Kubernetes cluster with Helm (the chart's test mode bundles Postgres and Qdrant; it is not for production):
+
+```bash
+helm install aurora oci://ghcr.io/zyvorai/charts/aurora --version 0.2.0 \
+  -n aurora --create-namespace \
+  --set poc.enabled=true --set workers.enabled=false
+kubectl -n aurora rollout status deploy/aurora-web
+kubectl -n aurora port-forward svc/aurora-web 3000:3000
 ```
-docker pull ghcr.io/zyvorai/aurora-api:latest
-docker pull ghcr.io/zyvorai/aurora-web:latest
-helm pull oci://ghcr.io/zyvorai/charts/aurora
-```
+
+Open <http://localhost:3000> and sign in with the demo account `marketing@zyvor.dev` / `Admin@321`. Do not expose an install that still uses it. To use an OpenAI-compatible model, add `--set llm.provider=openai --set llm.openaiApiKey=...`.
+
+Outside test mode the chart bundles no databases: you supply their addresses under `env` in the chart values. Images: `ghcr.io/zyvorai/aurora-api` and `ghcr.io/zyvorai/aurora-web`.
+
+**Mac app:** the download page lists `Aurora-0.2.0.dmg`, but this repository has no published release yet, so that download does not work.
 
 ## License
 
