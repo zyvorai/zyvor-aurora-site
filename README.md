@@ -2,6 +2,8 @@
 
 # Aurora
 
+<p align="center"><b>Sales answers grounded in your docs, published only when a person says yes.</b></p>
+
 Aurora turns your product documentation into an AI salesperson for go-to-market teams: answers grounded in your docs, SEO scoring, and publishing only after a person approves it.
 
 This repository hosts the public [download page](https://zyvorai.github.io/zyvor-aurora-site/). The container images and Helm chart are on GitHub Container Registry. The source code is not here.
@@ -23,6 +25,16 @@ Open <http://localhost:3000> and sign in with the demo account `marketing@zyvor.
 Outside test mode the chart bundles no databases: you supply their addresses under `env` in the chart values. Images: `ghcr.io/zyvorai/aurora-api` and `ghcr.io/zyvorai/aurora-web`.
 
 **Mac app:** the download page lists `Aurora-0.2.0.dmg`, but this repository has no published release yet, so that download does not work.
+
+## How it works
+
+```mermaid
+flowchart LR
+  D[Your product docs] --> A[Grounded answers]
+  A --> S[SEO scoring]
+  S --> H{A person approves?}
+  H -- yes --> P[Publish]
+```
 
 ## Licence
 
