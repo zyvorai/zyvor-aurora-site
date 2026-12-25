@@ -1,3 +1,5 @@
+<img src="docs/assets/hero.svg" width="100%" alt="Aurora: Point it at your docs. Get an AI salesperson.">
+
 # Aurora
 
 Point it at your docs. Get an AI salesperson.
