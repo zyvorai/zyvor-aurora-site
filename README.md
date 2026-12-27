@@ -6,25 +6,30 @@
 
 Aurora turns your product documentation into an AI salesperson for go-to-market teams: answers grounded in your docs, SEO scoring, and publishing only after a person approves it.
 
-This repository hosts the public [download page](https://zyvorai.github.io/zyvor-aurora-site/). The container images and Helm chart are on GitHub Container Registry. The source code is not here.
+This repository hosts the public [download page](https://zyvorai.github.io/zyvor-aurora-site/). Test builds are attached to the [releases](https://github.com/zyvorai/zyvor-aurora-site/releases). The source code is not here.
 
-## Quickstart
+## Try it
 
-To try it on a Kubernetes cluster with Helm (the chart's test mode bundles Postgres and Qdrant; it is not for production):
+Needs Docker with Compose (macOS or Linux), about 4 GB of free RAM, and [Ollama](https://ollama.com) or an OpenAI-compatible key for the AI features.
 
 ```bash
-helm install aurora oci://ghcr.io/zyvorai/charts/aurora --version 0.2.0 \
-  -n aurora --create-namespace \
-  --set poc.enabled=true --set workers.enabled=false
-kubectl -n aurora rollout status deploy/aurora-web
-kubectl -n aurora port-forward svc/aurora-web 3000:3000
+curl -fsSL https://github.com/zyvorai/zyvor-aurora-site/releases/download/v0.3.0/try-aurora.sh | bash
 ```
 
-Open <http://localhost:3000> and sign in with the demo account `marketing@zyvor.dev` / `Admin@321`. Do not expose an install that still uses it. To use an OpenAI-compatible model, add `--set llm.provider=openai --set llm.openaiApiKey=...`.
+This downloads the [0.3.0 release](https://github.com/zyvorai/zyvor-aurora-site/releases/tag/v0.3.0) images, checks them against `SHA256SUMS`, starts Aurora on <http://localhost:3000> and tells you where to find the first password. Data stays on your computer. Keep it on localhost: this is for testing, not production.
 
-Outside test mode the chart bundles no databases: you supply their addresses under `env` in the chart values. Images: `ghcr.io/zyvorai/aurora-api` and `ghcr.io/zyvorai/aurora-web`.
+For Ollama: `ollama pull llama3.1:8b && ollama pull nomic-embed-text`. For a hosted model, set `OPENAI_API_KEY` before running.
 
-**Mac app:** the download page lists `Aurora-0.2.0.dmg`, but this repository has no published release yet, so that download does not work.
+## New in 0.3.0
+
+- **Ask Aurora:** answers from your documentation, with citations.
+- **Claim checker:** marks each factual sentence of a draft as backed, conflicting or not found.
+- **Deal coach:** a suggested next step and an editable follow-up email.
+- A redesigned light and dark interface.
+
+![Claim checker](assets/ask-aurora.jpg)
+
+![Deal coach](assets/deal-coach.jpg)
 
 ## How it works
 
